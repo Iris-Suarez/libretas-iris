@@ -65,9 +65,9 @@ body {
     padding: 2rem;
     border-bottom: 6px solid var(--color-principal);
 }
-nav {
+/* nav {
     padding-bottom: 1rem;
-}
+} */
 nav ul {
     display: flex;
     justify-content: space-evenly;
@@ -88,10 +88,14 @@ main {
     width: 100%;
 }
 main h2 {
-    color:var(--color-oscuro);
-    border-bottom:4px solid var(--color-principal);
+    color: var(--color-oscuro);
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0 0 2rem;
     padding-bottom: 0.5rem;
-    max-width:70ch;
+    border-bottom: 4px solid var(--color-principal);
+    max-width: 70ch;
 } 
 main p {
     max-width: 70ch;
@@ -174,11 +178,6 @@ main p {
     font-weight: 700;
     font-style: italic;
 }
-@media (min-width: 48rem) {
-    .portada-contenido {
-        grid-template-columns: 0.9fr 1.1fr;
-    }
-}
 .producto img {
     display: block;
     width: 100%;
@@ -214,14 +213,8 @@ main p {
     padding: 3rem 0;
 }
 .seccion-productos h2 {
-    color: var(--color-oscuro);
-    font-size: clamp(2rem, 3vw, 3rem);
-    font-weight: 900;
-    line-height: 1.1;
     border-bottom: none;
     max-width: none;
-    margin-top: 0;
-    margin-bottom: 2rem;
 }
 .producto-catalogo {
     display: flex;
@@ -273,22 +266,13 @@ main p {
 .galeria-siguiente[hidden] {
     display: none;
 }
-@media (hover: none) {
-    .galeria-anterior,
-    .galeria-siguiente {
-        opacity: 1;
-        visibility: visible;
-    }
-}
 .seccion-nosotros {
     background-color: var(--color-oscuro);
     color: var(--color-claro);
-    padding: 4rem 0;
+    padding: 3rem 0;
 }
 .seccion-nosotros h2 {
     color: var(--color-claro);
-    font-size: 2.5rem;
-    font-weight: 900;
 }
 .nosotros-contenido {
     display: grid;
@@ -303,7 +287,7 @@ main p {
 .seccion-caracteristicas {
     background-color: var(--color-fondocrema);
     color: var(--color-oscuro);
-    padding: 4rem 0;
+    padding: 3rem 0;
 }
 .caracteristicas-contenido {
     display: grid;
@@ -345,6 +329,7 @@ main p {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 3rem;
     align-items: start;
+    padding-block: 3rem;
 }
 .pedido-pasos {
     display: flex;
@@ -413,7 +398,6 @@ main p {
     background-color: var(--color-oscuro);
     color: var(--color-claro);
     padding: 3rem 0;
-    margin-top: 4rem;
 }
 .pie-contenido {
     display: grid;
@@ -464,4 +448,146 @@ main p {
     margin: 0 0 0.5rem;
     font-size: 0.875rem;
     color: #bdbdbd;
+}
+
+@media (min-width: 48rem) {
+    .portada-contenido {
+        grid-template-columns: 0.9fr 1.1fr;
+    }
+}
+@media (hover: none) {
+    .galeria-anterior,
+    .galeria-siguiente {
+        opacity: 1;
+        visibility: visible;
+    }
+}
+
+
+@media (max-width: 960px) {
+    .portada-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    .portada-texto h1 {
+        max-width: 20ch;
+    }
+
+    .catalogo {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nosotros-contenido {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .caracteristicas-contenido {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .pedido-contacto {
+        grid-template-columns: 1fr;
+    }
+
+    .pie-contenido {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pie-legal {
+        grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    main h2 {
+        font-size: 2rem;
+    }
+}
+
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding-inline: 1rem;
+    }
+
+    .encabezado {
+        padding: 1.5rem 1rem;
+    }
+
+    .navegacion ul {
+        justify-content: center;
+        gap: 1rem 1.5rem;
+    }
+
+    .portada {
+        padding: 2rem 0;
+    }
+
+    .portada-contenido {
+        gap: 1.5rem;
+    }
+
+    .portada-texto h1 {
+        font-size: 2rem;
+    }
+
+    .seccion-productos,
+    .seccion-nosotros,
+    .seccion-caracteristicas {
+        padding-block: 2rem;
+    }
+
+    .pedido-contacto {
+        padding-block: 2rem;
+    }
+
+    main h2 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .catalogo {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .nosotros-texto,
+    .caracteristicas-descripcion {
+        font-size: 1rem;
+    }
+
+    .caracteristicas-intro h3 {
+        font-size: 1.5rem;
+    }
+
+    .caracteristicas-modelos h3 {
+        font-size: 1.25rem;
+    }
+
+    .caracteristicas-contenido li {
+        font-size: 1rem;
+    }
+
+    .modelo-hojas {
+        gap: 1rem;
+    }
+
+    .modelo-hojas img {
+        width: 56px;
+        height: 56px;
+    }
+
+    .pedido-paso {
+        padding: 0.875rem;
+    }
+
+    .contacto-contenido {
+        padding: 1.5rem;
+    }
+
+    .pie-contenido {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
 }
