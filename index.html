@@ -9,7 +9,7 @@
 <body> 
 <header class="encabezado">
     <div class="encabezado-logo">
-        <img src="img/logo-iris.png" alt="IRIS">
+        <img class="efecto-flote" src="img/logo-iris.png" alt="IRIS">
     </div>
 
     <nav class="navegacion" aria-label="Navegación principal">
@@ -37,7 +37,8 @@
                 </a>
             </div>
             <div class="portada-imagen">
-                <img src="img/Portada-inicio.png">
+                <img class="portada-franja" src="img/franja-amarilla.png" alt="">
+                <img class="portada-libretas" src="img/portada-inicio.png" alt="Libretas ilustradas IRIS">
             </div>
         </div>
     </section>
@@ -94,37 +95,63 @@
                     </div>
                     <h3>Alien #004</h3>
                 </article>
+                <article class="producto" data-numero="5">
+                    <div class="producto-catalogo">
+                        <img src="img/libretas/portadas/5.png">
+
+                        <button type="button" class="galeria-anterior" aria-label="Imagen anterior" hidden>
+                            &lsaquo;
+                        </button>
+                        <button type="button" class="galeria-siguiente" aria-label="Imagen siguiente">
+                            &rsaquo;
+                        </button>
+                    </div>
+                    <h3>Beetlejuice #001</h3>
+                </article>
+                <article class="producto" data-numero="6">
+                    <div class="producto-catalogo">
+                        <img src="img/libretas/portadas/6.png">
+
+                        <button type="button" class="galeria-anterior" aria-label="Imagen anterior" hidden>
+                            &lsaquo;
+                        </button>
+                        <button type="button" class="galeria-siguiente" aria-label="Imagen siguiente">
+                            &rsaquo;
+                        </button>
+                    </div>
+                    <h3>El viaje de Chihiro #001</h3>
+                </article>
+                <article class="producto" data-numero="7">
+                    <div class="producto-catalogo">
+                        <img src="img/libretas/portadas/7.png">
+
+                        <button type="button" class="galeria-anterior" aria-label="Imagen anterior" hidden>
+                            &lsaquo;
+                        </button>
+                        <button type="button" class="galeria-siguiente" aria-label="Imagen siguiente">
+                            &rsaquo;
+                        </button>
+                    </div>
+                    <h3>El viaje de Chihiro #002</h3>
+                </article>
+                <article class="producto" data-numero="8">
+                    <div class="producto-catalogo">
+                        <img src="img/libretas/portadas/8.png">
+
+                        <button type="button" class="galeria-anterior" aria-label="Imagen anterior" hidden>
+                            &lsaquo;
+                        </button>
+                        <button type="button" class="galeria-siguiente" aria-label="Imagen siguiente">
+                            &rsaquo;
+                        </button>
+                    </div>
+                    <h3>El viaje de Chihiro #003</h3>
+                </article>
             </div>
         </div>
     </section> 
-    <section id="nosotros" class="seccion-nosotros">
-        <div class="contenedor">
-            <h2>Acerca de IRIS</h2> 
-            <div class="nosotros-contenido">
-                <div class = "nosotros-texto">
-                    <p> 
-                        Iris nace como un emprendimiento pensado para quienes disfrutan escribir, 
-                        estudiar, organizar ideas o simplemente tener una libreta que los acompañe 
-                        en su día a día. Creemos que una libreta puede ser mucho más que un objeto 
-                        útil: también puede tener identidad, detalles cuidados y un diseño que conecte 
-                        con algo que te gusta. 
-                    </p> 
-                    <p> 
-                        Nuestros diseños son únicos y atractivos, están pensados para quienes valoran los detalles y disfrutan de llevar un poco de lo que les gusta a su día a día. No es necesario ser fan para disfrutar de una libreta Iris, lo elegís porque te gusta. 
-                    </p> 
-                </div>
-                <div class="nosotros-imagen">
-                    <!-- TODO -->
-                </div>
-            </div>
-        </div>
-    </section>
     <section id="caracteristicas" class="seccion-caracteristicas">
         <div class="contenedor">
-            <p class="caracteristicas-descripcion">
-                Las libretas Iris combinan diseño, funcionalidad y una terminación cuidada para que 
-                puedan usarse todos los días sin perder su identidad visual.
-            </p>
             <div class="caracteristicas-contenido">
                 <div class="caracteristicas-intro">
                     <h3>Libretas A5</h3>
@@ -133,6 +160,10 @@
                         <li>Tapa dura plastificada.</li>
                         <li>80 hojas - 80 Grs.</li> 
                     </ul>
+                    <p class="caracteristicas-descripcion">
+                        Las libretas Iris combinan diseño, funcionalidad y una terminación cuidada para que 
+                        puedan usarse todos los días sin perder su identidad visual.
+                    </p>
                 </div>
                 <div class="caracteristicas-modelos">
                     <div class="modelo-hojas">
@@ -153,10 +184,32 @@
                             <h3>Hojas Lisas</h3>
                             <ul>
                                 <li>Anillado doble wire-o fraccionado 6mm.</li>
-                                <li>Hojas lisas.</li>
+                                <li>Hojas blancas lisas sin diseño.</li>
                             </ul>
                         </div>
                     </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section id="nosotros" class="seccion-nosotros">
+        <div class="contenedor">
+            <h2>Acerca de IRIS</h2>
+            <div class="nosotros-contenido">
+                <div class = "nosotros-texto">
+                    <p> 
+                        Iris nace como un emprendimiento pensado para quienes disfrutan escribir, 
+                        estudiar, organizar ideas o simplemente tener una libreta que los acompañe 
+                        en su día a día. Creemos que una libreta puede ser mucho más que un objeto 
+                        útil: también puede tener identidad, detalles cuidados y un diseño que conecte 
+                        con algo que te gusta. 
+                    </p> 
+                    <p> 
+                        Nuestros diseños son únicos y atractivos, están pensados para quienes valoran los detalles y disfrutan de llevar un poco de lo que les gusta a su día a día. No es necesario ser fan para disfrutar de una libreta Iris, lo elegís porque te gusta. 
+                    </p> 
+                </div>
+                <div class="nosotros-imagen">
+                    <img class="efecto-flote" src="img/fotos-libretas.png" alt="Nosotros">
                 </div>
             </div>
         </div>
@@ -172,11 +225,11 @@
                     <div class="pedido-info">
                         <h3>1. Elegí tu diseño</h3>
                         <p>
-                            Explorá nuestro catálogo, elegí tu libreta favorita
-                            y anotá su nombre o número.
+                            Explorá nuestro catálogo y elegí tu libreta favorita.
                         </p>
                     </div>
                 </div>
+                <img class="pedido-flecha" src="img/iconos/flecha-abajo.svg" alt="">
                 <div class="pedido-paso">
                     <div class="pedido-icono">
                         <img src="img/iconos/icono-whatsapp.png">
@@ -184,27 +237,19 @@
                     <div class="pedido-info">
                         <h3>2. Escribinos por WhatsApp</h3>
                         <p> 
-                            Para realizar un pedido, solo necesitás escribirnos por WhatsApp indicando el nombre 
-                            o número del diseño que querés consultar. Te respondemos con la disponibilidad, 
-                            el precio actualizado y las opciones de entrega. 
+                            Contános qué diseño querés y la cantidad.
                         </p> 
                     </div>
                 </div>
+                <img class="pedido-flecha" src="img/iconos/flecha-abajo.svg" alt="">
                 <div class="pedido-paso">
                     <div class="pedido-icono">
                         <img src="img/iconos/icono-envios.png">
                     </div>
                     <div class="pedido-info">
-                        <h3>3. Coordinamos el pago y la entrega</h3>
+                        <h3>3. Coordinamos el pago y envío</h3>
                         <p> 
-                            El pedido puede estar listo aproximadamente en 24 horas, dependiendo del stock. 
-                            Podés retirarlo en nuestra oficina o coordinar un punto de encuentro en Moreno Centro. 
-                            También hacemos envíos con cargo a todo el país mediante Andreani, con cotización previa 
-                            sin compromiso. 
-                        </p>
-                        <p> 
-                            Aceptamos Mercado Pago, efectivo y transferencia bancaria. Si necesitás varias unidades, 
-                            podés consultar por descuentos por cantidad. 
+                            Te pasamos las opciones de pago y enviamos tu pedido.
                         </p>
                     </div>
                 </div>
