@@ -51,8 +51,8 @@ body {
     margin:0;
     font-family: var(--fuente-principal);
 }
-a:focus,
-button:focus {
+a:focus-visible,
+button:focus-visible {
     outline: 3px solid currentColor;
     outline-offset: 3px;
 }
@@ -249,7 +249,6 @@ main p {
     font-size: 1.6rem;
     cursor: pointer;
     opacity: 0;
-    visibility: hidden;
     transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 .galeria-anterior {
@@ -265,13 +264,17 @@ main p {
 .producto:focus-within .galeria-anterior,
 .producto:focus-within .galeria-siguiente {
     opacity: 1;
-    visibility: visible;
 }
 .galeria-anterior:hover,
 .galeria-anterior:focus,
 .galeria-siguiente:hover,
 .galeria-siguiente:focus {
     background-color: var(--color-principal);
+}
+.galeria-anterior:focus-visible,
+.galeria-siguiente:focus-visible {
+    outline: 2px solid var(--color-oscuro);
+    outline-offset: -4px;
 }
 .galeria-anterior[hidden],
 .galeria-siguiente[hidden] {
