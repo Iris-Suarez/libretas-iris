@@ -553,7 +553,7 @@ main p {
         gap: 2rem;
     }
 
-    .caracteristicas-intro h3,
+    .caracteristicas-intro h2,
     .modelo-hojas:first-child h3 {
         margin-top: 0;
     }
