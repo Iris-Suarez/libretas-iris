@@ -1,0 +1,83 @@
+<!doctype html> 
+<html lang="es"> 
+<head> 
+  <meta charset="utf-8"> 
+  <meta name="viewport" content="width=device-width, initial-scale=1"> 
+  <title>Iris · Libretas A5</title> 
+  <link rel="stylesheet" href="css/estilos.css">
+</head> 
+<body> 
+<header class="encabezado">
+    <div class="encabezado-logo">
+        <a href="./" aria-label="Ir al inicio de IRIS">
+            <img class="efecto-flote" src="img/logo-iris.png" alt="logo de IRIS">
+        </a>
+    </div>
+
+    <nav class="navegacion" aria-label="Navegación principal">
+        <ul>
+            <li><a href="index.html#inicio">Inicio</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="index.html#nosotros">Nosotros</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section id="productos" class="seccion-productos">
+        <div class="contenedor">
+            <h1>Nuestros productos</h1>
+
+            <div class="catalogo" id="catalogo">
+            </div>
+
+            <div class="catalogo-navegacion">
+                <button type="button" id="catalogo-anterior">
+                    Anterior
+                </button>
+
+                <p id="catalogo-pagina">Página 1</p>
+
+                <button type="button" id="catalogo-siguiente">
+                    Siguiente
+                </button>
+            </div>
+        </div>
+    </section>
+</main>
+
+
+<footer class="pie-pagina">
+    <div class="contenedor pie-contenido">
+
+        <div class="pie-identidad">
+            <a href="./" aria-label="Ir al inicio de IRIS">
+                <img src="img/logo-iris.png" class="pie-logo" alt="logo de IRIS">
+            </a>
+            <p>
+                Diseños únicos para personas únicas.
+            </p>
+        </div>
+
+        <nav class="pie-navegacion" aria-label="Navegación del pie de página">
+            <h3>Explorá IRIS</h3>
+            <ul>
+                <li><a href="index.html#inicio">Inicio</a></li>
+                <li><a href="#">Productos</a></li>
+                <li><a href="index.html#nosotros">Nosotros</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <div class="pie-legal">
+            <p>© 2026 IRIS.</p>
+            <p>Todos los derechos reservados.</p>
+        </div>
+
+    </div>
+</footer>
+
+<script src="js/catalogo.js"></script>
+</body>
+</html>
