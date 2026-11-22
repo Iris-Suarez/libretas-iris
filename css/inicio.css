@@ -214,12 +214,6 @@
     line-height: 1.6;
 }
 
-@media (min-width: 48rem) {
-    .portada-contenido {
-        grid-template-columns: 0.7fr 1.3fr;
-    }
-}
-
 @media (max-width: 960px) {
     .portada {
         padding-top: 0;
