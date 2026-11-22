@@ -1,0 +1,58 @@
+/* Estilos exclusivos de productos.html. Los componentes compartidos
+   (.catalogo, .producto y sus galerías) se definen en estilos.css. */
+
+.seccion-productos h1 {
+    color: var(--color-oscuro);
+    font-size: 2.5rem;
+    font-weight: 900;
+    line-height: 1.1;
+    margin: 0 0 2rem;
+}
+
+.catalogo-navegacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.catalogo-navegacion button {
+    background-color: var(--color-oscuro);
+    color: var(--color-principal);
+    border: 0;
+    border-radius: 5px;
+    padding: 0.75rem 1.25rem;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.catalogo-navegacion button:hover,
+.catalogo-navegacion button:focus-visible {
+    background-color: var(--color-claro);
+    color: var(--color-oscuro);
+}
+
+.catalogo-navegacion button:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.catalogo-navegacion p {
+    margin: 0;
+}
+
+@media (max-width: 960px) {
+    .seccion-productos h1 {
+        font-size: 2rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .seccion-productos h1 {
+        font-size: 1.75rem;
+        margin-bottom: 1.5rem;
+    }
+}
