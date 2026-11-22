@@ -7,7 +7,7 @@
 
 .portada-contenido {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: 0.7fr 1.3fr;
     align-items: center;
     gap: 2rem;
 }
