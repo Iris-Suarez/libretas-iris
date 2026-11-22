@@ -15,7 +15,6 @@ function crearTarjeta(libreta) {
 
     const imagen = document.createElement("img");
     imagen.src = `img/libretas/portadas/${libreta.tapa || libreta.id + ".png"}`;
-    imagen.alt = `Libreta ${libreta.nombre}`;
     imagen.loading = "lazy";
 
     const anterior = document.createElement("button");
@@ -46,10 +45,17 @@ function inicializarGaleria(libreta, imagen, anterior, siguiente) {
         `img/libretas/hoja-2/${libreta.id}.png`,
         `img/libretas/contraportada/${libreta.id}.png`
     ];
+    const textosAlternativos = [
+        `Portada de la libreta ${libreta.nombre}`,
+        `Primera hoja interior de la libreta ${libreta.nombre}`,
+        `Segunda hoja interior de la libreta ${libreta.nombre}`,
+        `Contraportada de la libreta ${libreta.nombre}`
+    ];
     let indice = 0;
 
     function actualizarGaleria() {
         imagen.src = imagenes[indice];
+        imagen.alt = textosAlternativos[indice];
         anterior.hidden = indice === 0;
         siguiente.hidden = indice === imagenes.length - 1;
     }
@@ -100,9 +106,7 @@ function mostrarNumerosPaginas() {
         }
 
         boton.addEventListener("click", function() {
-            paginaActual = numeroPagina;
-            mostrarPagina();
-            contenedorPaginas.querySelector(".pagina-activa").focus();
+            cambiarPagina(numeroPagina);
         });
 
         contenedorPaginas.appendChild(boton);
@@ -139,18 +143,29 @@ function mostrarPagina() {
     botonSiguiente.disabled = paginaActual >= totalPaginas - 1;
 }
 
+function cambiarPagina(numeroPagina) {
+    const seccion = document.querySelector(".seccion-productos");
+
+    window.scrollTo({
+        top: seccion.getBoundingClientRect().top + window.scrollY,
+        behavior: "instant"
+    });
+
+    paginaActual = numeroPagina;
+    mostrarPagina();
+}
+
 if (catalogo) {
     if (botonAnterior && botonSiguiente && contenedorPaginas) {
         botonAnterior.addEventListener("click", function() {
             if (paginaActual > 0) {
-                paginaActual--;
-                mostrarPagina();
+                cambiarPagina(paginaActual - 1);
             }
         });
+
         botonSiguiente.addEventListener("click", function() {
             if ((paginaActual + 1) * cantidadPorPagina < libretas.length) {
-                paginaActual++;
-                mostrarPagina();
+                cambiarPagina(paginaActual + 1);
             }
         });
         mostrarPagina();

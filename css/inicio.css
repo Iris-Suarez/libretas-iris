@@ -240,8 +240,6 @@
 
 @media (max-width: 600px) {
     .portada {
-        padding-top: 0;
-        padding-bottom: var(--espacio-xl);
         padding: var(--espacio-md) 0 var(--espacio-xl);
     }
 
