@@ -3,7 +3,7 @@
 <head> 
   <meta charset="utf-8"> 
   <meta name="viewport" content="width=device-width, initial-scale=1"> 
-  <title>Iris · Libretas A5</title> 
+  <title>Catálogo de libretas | IRIS</title> 
   <link rel="stylesheet" href="css/estilos.css">
   <link rel="stylesheet" href="css/productos.css">
 </head> 
@@ -17,7 +17,7 @@
 
     <nav class="navegacion" aria-label="Navegación principal">
         <ul>
-            <li><a href="index.html#inicio">Inicio</a></li>
+            <li><a href="index.html">Inicio</a></li>
             <li><a href="productos.html">Productos</a></li>
             <li><a href="index.html#nosotros">Nosotros</a></li>
             <li><a href="index.html#contacto">Contacto</a></li>
@@ -29,21 +29,22 @@
     <section id="productos" class="seccion-productos">
         <div class="contenedor">
             <h1>Nuestros productos</h1>
+            <h2>Explorá todos los diseños</h2>
 
             <div class="catalogo" id="catalogo">
             </div>
 
-            <div class="catalogo-navegacion">
-                <button type="button" id="catalogo-anterior">
-                    Anterior
+            <nav class="catalogo-navegacion" aria-label="Paginación del catálogo">
+                <button type="button" id="catalogo-anterior" aria-label="Página anterior">
+                    ‹
                 </button>
 
-                <p id="catalogo-pagina">Página 1</p>
+                <div class="catalogo-paginas" id="catalogo-paginas"></div>
 
-                <button type="button" id="catalogo-siguiente">
-                    Siguiente
+                <button type="button" id="catalogo-siguiente" aria-label="Página siguiente">
+                    ›
                 </button>
-            </div>
+            </nav>
         </div>
     </section>
 </main>
@@ -64,8 +65,8 @@
         <nav class="pie-navegacion" aria-label="Navegación del pie de página">
             <h3>Explorá IRIS</h3>
             <ul>
-                <li><a href="index.html#inicio">Inicio</a></li>
-                <li><a href="#">Productos</a></li>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html">Productos</a></li>
                 <li><a href="index.html#nosotros">Nosotros</a></li>
                 <li><a href="index.html#contacto">Contacto</a></li>
             </ul>
@@ -79,6 +80,7 @@
     </div>
 </footer>
 
+<script src="js/datos-libretas.js"></script>
 <script src="js/catalogo.js"></script>
 </body>
 </html>
