@@ -78,11 +78,15 @@ function inicializarGaleria(libreta, imagen, anterior, siguiente) {
 }
 
 function mostrarTarjetas(lista) {
-    if (!catalogo) return;
+    if (!catalogo) {
+        return;
+    }
+
     catalogo.replaceChildren();
-    lista.forEach(function(libreta) {
-        catalogo.appendChild(crearTarjeta(libreta));
-    });
+
+    for (let indice = 0; indice < lista.length; indice = indice + 1) {
+        catalogo.appendChild(crearTarjeta(lista[indice]));
+    }
 }
 
 function mostrarNumerosPaginas() {
@@ -124,7 +128,7 @@ function mostrarNumerosPaginas() {
         if (primera > 1) agregarPuntos();
     }
 
-    for (let numero = primera; numero <= ultima; numero++) {
+    for (let numero = primera; numero <= ultima; numero = numero + 1) {
         agregarBoton(numero);
     }
 
