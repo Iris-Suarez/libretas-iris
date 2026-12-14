@@ -28,8 +28,21 @@
 <main>
     <section id="productos" class="seccion-productos">
         <div class="contenedor">
-            <h1>Nuestros productos</h1>
-            <h2>Explorá todos los diseños</h2>
+            <div class="catalogo-encabezado">
+                <div class="catalogo-introduccion">
+                    <h1>Nuestros productos</h1>
+                    <h2>Explorá todos los diseños</h2>
+                </div>
+                <div class="catalogo-busqueda">
+                    <!-- <label for="buscador-libretas" class="catalogo-etiqueta">Buscar libretas</label> -->
+                    <input type="search" id="buscador-libretas"
+                           placeholder="Buscar libretas..." autocomplete="off">
+                </div>
+            </div>
+
+            <p id="mensaje-busqueda" class="catalogo-sin-resultados" role="status" hidden>
+                No encontramos libretas que coincidan con tu búsqueda.
+            </p>
 
             <div class="catalogo" id="catalogo">
             </div>

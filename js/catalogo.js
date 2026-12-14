@@ -2,8 +2,35 @@ const catalogo = document.querySelector(".catalogo");
 const botonAnterior = document.querySelector("#catalogo-anterior");
 const botonSiguiente = document.querySelector("#catalogo-siguiente");
 const contenedorPaginas = document.querySelector("#catalogo-paginas");
+const buscadorLibretas = document.querySelector("#buscador-libretas");
+const mensajeBusqueda = document.querySelector("#mensaje-busqueda");
 const cantidadPorPagina = 12;
+let libretasFiltradas = libretas;
 let paginaActual = 0;
+
+function normalizarTexto(texto) {
+    return String(texto)
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .trim();
+}
+
+function filtrarLibretas() {
+    const busqueda = normalizarTexto(buscadorLibretas.value).replace(/\s+/g, "");
+
+    libretasFiltradas = libretas.filter(function(libreta) {
+        const palabrasClave = libreta.etiquetas || [];
+        const textoBuscable = normalizarTexto(
+            libreta.nombre + " " + palabrasClave.join(" ")
+        ).replace(/\s+/g, "");
+
+        return textoBuscable.includes(busqueda);
+    });
+
+    paginaActual = 0;
+    mostrarPagina();
+}
 
 function crearTarjeta(libreta) {
     const articulo = document.createElement("article");
@@ -90,7 +117,11 @@ function mostrarTarjetas(lista) {
 }
 
 function mostrarNumerosPaginas() {
-    const totalPaginas = Math.ceil(libretas.length / cantidadPorPagina);
+    const totalPaginas = Math.ceil(libretasFiltradas.length / cantidadPorPagina);
+    if (totalPaginas === 0) {
+        contenedorPaginas.replaceChildren();
+        return;
+    }
     const paginasVisibles = 3;
     let primera = Math.max(0, paginaActual - 2);
     let ultima = Math.min(totalPaginas - 1, primera + paginasVisibles - 1);
@@ -140,11 +171,21 @@ function mostrarNumerosPaginas() {
 
 function mostrarPagina() {
     const inicio = paginaActual * cantidadPorPagina;
-    mostrarTarjetas(libretas.slice(inicio, inicio + cantidadPorPagina));
-    const totalPaginas = Math.ceil(libretas.length / cantidadPorPagina);
+    mostrarTarjetas(libretasFiltradas.slice(inicio, inicio + cantidadPorPagina));
+    const totalPaginas = Math.ceil(libretasFiltradas.length / cantidadPorPagina);
     mostrarNumerosPaginas();
     botonAnterior.disabled = paginaActual === 0;
     botonSiguiente.disabled = paginaActual >= totalPaginas - 1;
+
+    if (mensajeBusqueda) {
+        const hayResultados = libretasFiltradas.length > 0;
+        mensajeBusqueda.hidden = hayResultados;
+    }
+
+    const navegacion = document.querySelector(".catalogo-navegacion");
+    if (navegacion) {
+        navegacion.hidden = totalPaginas <= 1;
+    }
 }
 
 function cambiarPagina(numeroPagina) {
@@ -168,10 +209,13 @@ if (catalogo) {
         });
 
         botonSiguiente.addEventListener("click", function() {
-            if ((paginaActual + 1) * cantidadPorPagina < libretas.length) {
+            if ((paginaActual + 1) * cantidadPorPagina < libretasFiltradas.length) {
                 cambiarPagina(paginaActual + 1);
             }
         });
+        if (buscadorLibretas) {
+            buscadorLibretas.addEventListener("input", filtrarLibretas);
+        }
         mostrarPagina();
     } else {
         mostrarTarjetas(libretas.slice(0, 4));
